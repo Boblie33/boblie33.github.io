@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="img/favicon.png"><link rel="apple-touch-icon" href="img/apple-touch.png">
 <title>Boblie — ton bureau vivant, au rythme de ta musique</title>
 <meta name="description" content="Boblie transforme le bureau Windows : fonds animés, widgets, mondes 3D et visuels qui réagissent à ta musique.">
 <style>
@@ -21,6 +22,7 @@ nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:#0704
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
 .logo{font-weight:800;font-size:24px;letter-spacing:2px;color:#fff;text-shadow:0 0 12px var(--v),0 0 30px var(--v2)}
 .logo span{color:var(--rose)}
+.logo{display:flex;align-items:center;gap:10px}.logo img{border-radius:9px;filter:drop-shadow(0 0 8px var(--v))}
 nav ul{display:flex;gap:28px;list-style:none;font-size:15px;color:var(--doux)}
 nav ul a:hover{color:#fff;text-shadow:0 0 8px var(--v)}
 .btn{display:inline-block;padding:13px 26px;border-radius:12px;font-weight:700;background:linear-gradient(90deg,var(--v2),var(--rose));color:#fff;box-shadow:0 0 22px #a855f788;transition:.2s}
@@ -91,7 +93,7 @@ header{padding-top:150px}
 </head>
 <body>
 <nav><div class="wrap">
-  <a class="logo" href="#">BOB<span>LIE</span></a>
+  <a class="logo" href="#"><img src="img/favicon.png" alt="" width="34" height="34">BOB<span>LIE</span></a>
   <ul><li><a href="#fonctions">Fonctions</a></li><li><a href="#galerie">Galerie</a></li><li><a href="#dispositions">Dispositions</a></li><li><a href="#musique">Musique</a></li><li><a href="#prix">Prix</a></li><li><a href="#faq">FAQ</a></li></ul>
   <a class="btn" href="#prix">Obtenir Boblie</a>
 </div></nav>
