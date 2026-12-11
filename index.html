@@ -108,7 +108,7 @@ footer{border-top:1px solid #a855f733;padding:36px 0;color:var(--doux);font-size
   <p class="sous">Un clic et tout ton bureau se réorganise : paroles, lecteur, playlist, horloge, visualiseur.</p>
   <div class="carrousel">
     <button class="fleche" id="prec" aria-label="Disposition précédente">‹</button>
-    <figure class="diapo"><video id="dvid" src="video/disposition.mp4" poster="img/disposition.jpg" autoplay muted loop playsinline></video><figcaption><b id="dtit">Immersif</b><span id="ddesc">Le monde en fond, la playlist à gauche, les paroles au centre et le lecteur en bas.</span></figcaption></figure>
+    <figure class="diapo"><video id="dvid" src="video/d-orbite.mp4" poster="img/d-orbite.jpg" autoplay muted loop playsinline></video><figcaption><b id="dtit">Orbite</b><span id="ddesc"></span></figcaption></figure>
     <button class="fleche" id="suiv" aria-label="Disposition suivante">›</button>
   </div>
   <div class="points" id="points"></div>
@@ -155,7 +155,7 @@ footer{border-top:1px solid #a855f733;padding:36px 0;color:var(--doux);font-size
 
 <footer><div class="wrap">© 2026 Boblie · Fait avec passion · Spotify et Deezer sont des marques de leurs propriétaires respectifs.<br>Musique des démos : « Downtown Walk » par FSM Team feat. &lt; e s c p &gt; (<a href="https://www.free-stock-music.com/fsm-team-escp-downtown-walk.html">free-stock-music.com</a>), licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Paroles de démonstration originales.</div></footer>
 <script>
-const D=[["disposition","Immersif","Le monde en fond, la playlist à gauche, les paroles au centre et le lecteur en bas."],["d-paroles","Paroles cinématiques","Les paroles en grand au centre, le monde vivant tout autour."],["d-visualiseur","Visualiseur","Un grand spectre qui danse sur ta musique, l'horloge en haut."],["d-holo","Holographique","Un poste de pilotage : visualiseur circulaire, horloge et lecteur néon."]];
+const D=[["d-orbite","Orbite","Le disque tourne au centre avec la pochette, les paroles à droite et la pochette en grand derrière."],["d-galerie","Galerie artistique","Comme une affiche d'exposition : la pochette en grand, les paroles en typographie éditoriale et l'horloge en lettres fines."],["d-album","Album immersif","La pochette devient le décor, le titre s'affiche en grand et les paroles défilent par-dessus."],["d-projecteur","Projecteur","Une grande carte musicale avec la pochette, la playlist et les paroles en dessous, sur ton thème néon."],["d-paroles","Paroles cinématiques","Les paroles en grand au centre, un monde 3D vivant tout autour."]];
 let i=0;const v=document.getElementById('dvid'),t=document.getElementById('dtit'),d=document.getElementById('ddesc'),p=document.getElementById('points');
 D.forEach((_,k)=>{const b=document.createElement('button');b.setAttribute('aria-label',D[k][1]);b.onclick=()=>aller(k);p.appendChild(b)});
 function aller(k){i=(k+D.length)%D.length;v.src='video/'+D[i][0]+'.mp4';v.poster='img/'+D[i][0]+'.jpg';v.play().catch(()=>{});t.textContent=D[i][1];d.textContent=D[i][2];[...p.children].forEach((b,j)=>b.classList.toggle('on',j===i))}
