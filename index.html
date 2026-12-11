@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boblie — ton bureau vivant, au rythme de ta musique</title>
+<meta name="description" content="Boblie transforme le bureau Windows : fonds animés, widgets, mondes 3D et visuels qui réagissent à ta musique.">
+<style>
+:root{--v:#a855f7;--v2:#7c3aed;--rose:#ff2fd6;--cyan:#22e4ff;--noir:#07040d;--carte:#120a1f;--txt:#ece6ff;--doux:#a99bc9}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,sans-serif;background:var(--noir);color:var(--txt);line-height:1.6;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:
+ radial-gradient(900px 500px at 15% -10%,#7c3aed55,transparent 60%),
+ radial-gradient(700px 500px at 100% 20%,#ff2fd633,transparent 60%),
+ linear-gradient(#a855f70d 1px,transparent 1px) 0 0/48px 48px,
+ linear-gradient(90deg,#a855f70d 1px,transparent 1px) 0 0/48px 48px;z-index:-1}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:#07040dcc;border-bottom:1px solid #a855f733}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{font-weight:800;font-size:24px;letter-spacing:2px;color:#fff;text-shadow:0 0 12px var(--v),0 0 30px var(--v2)}
+.logo span{color:var(--rose)}
+nav ul{display:flex;gap:28px;list-style:none;font-size:15px;color:var(--doux)}
+nav ul a:hover{color:#fff;text-shadow:0 0 8px var(--v)}
+.btn{display:inline-block;padding:13px 26px;border-radius:12px;font-weight:700;background:linear-gradient(90deg,var(--v2),var(--rose));color:#fff;box-shadow:0 0 22px #a855f788;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 36px #ff2fd6aa}
+.btn.creux{background:transparent;border:1px solid var(--v);box-shadow:inset 0 0 14px #a855f744}
+header{padding:90px 0 60px;text-align:center}
+.badge{display:inline-block;padding:6px 14px;border:1px solid #22e4ff66;border-radius:99px;color:var(--cyan);font-size:13px;letter-spacing:1px;margin-bottom:22px;box-shadow:0 0 14px #22e4ff33}
+h1{font-size:clamp(38px,6vw,72px);line-height:1.05;font-weight:800;margin-bottom:20px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--v),var(--rose),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px #a855f766)}
+header p{max-width:640px;margin:0 auto 34px;color:var(--doux);font-size:19px}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.vitrine{margin:56px auto 0;max-width:1000px;border-radius:18px;overflow:hidden;border:1px solid #a855f766;box-shadow:0 0 60px #7c3aed55,0 0 0 1px #ff2fd622}
+.vitrine img,.vitrine video{display:block;width:100%}
+section{padding:80px 0}
+h2{font-size:clamp(28px,4vw,42px);text-align:center;margin-bottom:12px}
+.sous{text-align:center;color:var(--doux);max-width:620px;margin:0 auto 46px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.carte{background:linear-gradient(180deg,#160c27,#0d0717);border:1px solid #a855f733;border-radius:16px;padding:26px;transition:.25s}
+.carte:hover{border-color:var(--v);box-shadow:0 0 28px #a855f744;transform:translateY(-3px)}
+.carte .ic{font-size:26px;width:50px;height:50px;display:grid;place-items:center;border-radius:12px;background:#a855f722;margin-bottom:14px;box-shadow:0 0 16px #a855f744}
+.carte h3{font-size:19px;margin-bottom:6px}
+.carte p{color:var(--doux);font-size:15px}
+.galerie{display:grid;grid-template-columns:1.25fr 1fr;gap:20px}
+.galerie figure{border-radius:16px;overflow:hidden;border:1px solid #a855f744;position:relative}
+.galerie img,.galerie video{width:100%;height:100%;object-fit:cover;display:block;transition:.4s}
+.galerie figure:hover img{transform:scale(1.04)}
+.galerie figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 18px;background:linear-gradient(transparent,#07040dee);font-weight:600}
+.galerie .grande{grid-row:span 2}
+.prix{max-width:440px;margin:auto;text-align:center;padding:40px;border-radius:20px;border:1px solid var(--v);background:radial-gradient(400px 200px at 50% 0,#7c3aed44,transparent),var(--carte);box-shadow:0 0 50px #7c3aed44}
+.prix .montant{font-size:58px;font-weight:800;text-shadow:0 0 20px var(--v)}
+.prix ul{list-style:none;margin:22px 0 30px;color:var(--doux);text-align:left}
+.prix li{padding:7px 0;border-bottom:1px solid #a855f722}
+.prix li::before{content:"✦ ";color:var(--rose)}
+details{background:var(--carte);border:1px solid #a855f733;border-radius:12px;padding:18px 22px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--doux);margin-top:10px}
+footer{border-top:1px solid #a855f733;padding:36px 0;color:var(--doux);font-size:14px;text-align:center}
+.neon-ligne{height:2px;background:linear-gradient(90deg,transparent,var(--v),var(--rose),var(--cyan),transparent);box-shadow:0 0 12px var(--v)}
+@media(max-width:760px){nav ul{display:none}.galerie{grid-template-columns:1fr}.galerie .grande{grid-row:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#">BOB<span>LIE</span></a>
+  <ul><li><a href="#fonctions">Fonctions</a></li><li><a href="#galerie">Galerie</a></li><li><a href="#prix">Prix</a></li><li><a href="#faq">FAQ</a></li></ul>
+  <a class="btn" href="#prix">Obtenir Boblie</a>
+</div></nav>
+
+<header><div class="wrap">
+  <div class="badge">ACCÈS ANTICIPÉ · WINDOWS 10 / 11</div>
+  <h1>Ton bureau devient<br><em>vivant</em></h1>
+  <p>Fonds animés, widgets, mondes 3D et visuels qui bougent au rythme de ta musique. Boblie transforme Windows en un décor qui te ressemble.</p>
+  <div class="cta"><a class="btn" href="#prix">Obtenir Boblie</a><a class="btn creux" href="#galerie">Voir la galerie</a></div>
+  <div class="vitrine"><video src="video/cubique.mp4" poster="img/cubique.jpg" autoplay muted loop playsinline></video></div>
+</div></header>
+
+<div class="neon-ligne"></div>
+
+<section id="fonctions"><div class="wrap">
+  <h2>Tout pour ton bureau</h2>
+  <p class="sous">Une seule app pour personnaliser, animer et faire vibrer ton écran.</p>
+  <div class="grille">
+    <div class="carte"><div class="ic">🌆</div><h3>Mondes 3D</h3><p>Des mondes vivants en fond d'écran : monde cubique qui se construit en rythme, rue néon cyberpunk…</p></div>
+    <div class="carte"><div class="ic">🎵</div><h3>Musique réactive</h3><p>Le décor suit ce que tu écoutes : pochette, paroles, lumières qui pulsent avec le son.</p></div>
+    <div class="carte"><div class="ic">🖼️</div><h3>Fonds animés</h3><p>Images et vidéos, un fond différent par écran, mise en pause automatique quand tu joues.</p></div>
+    <div class="carte"><div class="ic">🧩</div><h3>Widgets</h3><p>Horloge, système, lecteur… placés librement sur le bureau, en verre néon.</p></div>
+    <div class="carte"><div class="ic">🎨</div><h3>Thèmes complets</h3><p>Palette, fonds et widgets en un clic. Crée et partage tes propres thèmes.</p></div>
+    <div class="carte"><div class="ic">⚡</div><h3>Léger</h3><p>Qualité réglable de Base à Ultra, pause intelligente : ton PC reste rapide.</p></div>
+  </div>
+</div></section>
+
+<section id="galerie"><div class="wrap">
+  <h2>En images</h2>
+  <p class="sous">Captures réelles de Boblie, sans retouche.</p>
+  <div class="galerie">
+    <figure class="grande"><img src="img/cubique.jpg" alt="Monde cubique en plein écran"><figcaption>Monde cubique — se construit au rythme de ta musique</figcaption></figure>
+    <figure><video src="video/rue.mp4" poster="img/rue.jpg" autoplay muted loop playsinline></video><figcaption>Néo-Lumen — la rue néon</figcaption></figure>
+    <figure><img src="img/app.jpg" alt="Interface de Boblie"><figcaption>L'interface, style néon</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="prix"><div class="wrap">
+  <h2>Accès anticipé</h2>
+  <p class="sous">Achète une fois, profite de toutes les mises à jour qui arrivent.</p>
+  <div class="prix">
+    <div class="montant">Bientôt</div>
+    <ul>
+      <li>Tous les mondes 3D et fonds animés</li>
+      <li>Widgets et thèmes illimités</li>
+      <li>Mises à jour automatiques incluses</li>
+      <li>Nouveaux mondes à chaque mise à jour</li>
+    </ul>
+    <a class="btn" href="#">Disponible bientôt</a>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap" style="max-width:760px">
+  <h2>Questions</h2><br>
+  <details><summary>Sur quel système ?</summary><p>Windows 10 et 11, 64 bits. Une carte graphique récente est conseillée pour les mondes 3D en haute qualité.</p></details>
+  <details><summary>Ça ralentit mon PC ?</summary><p>Non : les fonds se mettent en pause quand une application couvre l'écran, et la qualité s'adapte à ta machine.</p></details>
+  <details><summary>Comment marchent les mises à jour ?</summary><p>Boblie te prévient quand une nouvelle version sort et l'installe en un clic.</p></details>
+  <details><summary>Avec quelles apps de musique ?</summary><p>Boblie détecte la musique en cours de lecture sur Windows (Spotify, Deezer, navigateur…).</p></details>
+</div></section>
+
+<footer><div class="wrap">© 2026 Boblie · Fait avec passion · Spotify et Deezer sont des marques de leurs propriétaires respectifs.</div></footer>
+</body>
+</html>
