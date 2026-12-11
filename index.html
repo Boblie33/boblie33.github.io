@@ -57,6 +57,7 @@ h2{font-size:clamp(28px,4vw,42px);text-align:center;margin-bottom:12px}
 details{background:var(--carte);border:1px solid #a855f733;border-radius:12px;padding:18px 22px;margin-bottom:12px}
 summary{cursor:pointer;font-weight:600}
 details p{color:var(--doux);margin-top:10px}
+.carrousel{display:flex;align-items:center;gap:14px;margin-top:34px}.diapo{flex:1;margin:0;border-radius:18px;overflow:hidden;border:1px solid #a855f766;box-shadow:0 0 50px #7c3aed44;background:#000}.diapo video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.diapo figcaption{padding:14px 18px;background:#0d0817;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.diapo b{color:#fff;font-size:18px}.diapo span{color:var(--doux)}.fleche{width:52px;height:52px;border-radius:50%;border:1px solid #a855f7;background:#a855f722;color:#fff;font-size:30px;cursor:pointer;box-shadow:0 0 20px #a855f755;transition:.2s}.fleche:hover{background:#a855f7;transform:scale(1.08)}.points{display:flex;justify-content:center;gap:10px;margin-top:18px}.points button{width:11px;height:11px;border-radius:50%;border:0;background:#a855f744;cursor:pointer}.points button.on{background:var(--rose);box-shadow:0 0 10px var(--rose)}.duo{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:center}.duo p{color:var(--doux);line-height:1.7}.liste{color:var(--doux);line-height:1.9;padding-left:20px}.liste li::marker{color:var(--rose)}.capture{margin:0;border-radius:16px;overflow:hidden;border:1px solid #22e4ff55;box-shadow:0 0 40px #22e4ff33}.capture img{display:block;width:100%}@media(max-width:800px){.duo{grid-template-columns:1fr}.fleche{width:40px;height:40px;font-size:22px}}
 footer{border-top:1px solid #a855f733;padding:36px 0;color:var(--doux);font-size:14px;text-align:center}
 .neon-ligne{height:2px;background:linear-gradient(90deg,transparent,var(--v),var(--rose),var(--cyan),transparent);box-shadow:0 0 12px var(--v)}
 @media(max-width:760px){nav ul{display:none}.galerie{grid-template-columns:1fr}.galerie .grande{grid-row:auto}}
@@ -65,7 +66,7 @@ footer{border-top:1px solid #a855f733;padding:36px 0;color:var(--doux);font-size
 <body>
 <nav><div class="wrap">
   <a class="logo" href="#">BOB<span>LIE</span></a>
-  <ul><li><a href="#fonctions">Fonctions</a></li><li><a href="#galerie">Galerie</a></li><li><a href="#prix">Prix</a></li><li><a href="#faq">FAQ</a></li></ul>
+  <ul><li><a href="#fonctions">Fonctions</a></li><li><a href="#galerie">Galerie</a></li><li><a href="#dispositions">Dispositions</a></li><li><a href="#musique">Musique</a></li><li><a href="#prix">Prix</a></li><li><a href="#faq">FAQ</a></li></ul>
   <a class="btn" href="#prix">Obtenir Boblie</a>
 </div></nav>
 
@@ -102,6 +103,33 @@ footer{border-top:1px solid #a855f733;padding:36px 0;color:var(--doux);font-size
   </div>
 </div></section>
 
+<section id="dispositions"><div class="wrap">
+  <h2>Choisis ta disposition</h2>
+  <p class="sous">Un clic et tout ton bureau se réorganise : paroles, lecteur, playlist, horloge, visualiseur.</p>
+  <div class="carrousel">
+    <button class="fleche" id="prec" aria-label="Disposition précédente">‹</button>
+    <figure class="diapo"><video id="dvid" src="video/disposition.mp4" poster="img/disposition.jpg" autoplay muted loop playsinline></video><figcaption><b id="dtit">Immersif</b><span id="ddesc">Le monde en fond, la playlist à gauche, les paroles au centre et le lecteur en bas.</span></figcaption></figure>
+    <button class="fleche" id="suiv" aria-label="Disposition suivante">›</button>
+  </div>
+  <div class="points" id="points"></div>
+</div></section>
+
+<section id="musique"><div class="wrap">
+  <div class="duo">
+    <div>
+      <h2 style="text-align:left">Ta musique, tes lecteurs</h2>
+      <p>Boblie suit automatiquement ce que tu écoutes : <b>Spotify, Deezer, YouTube Music, Apple Music</b>, le Lecteur multimédia de Windows… Aucun compte à relier.</p>
+      <ul class="liste">
+        <li>Change de morceau : les paroles, le monde et les couleurs suivent aussitôt.</li>
+        <li>Lecteur, précédent / suivant et playlist directement sur le bureau.</li>
+        <li>Paroles synchronisées, ou tes propres fichiers .lrc.</li>
+        <li>Plusieurs lecteurs ouverts ? Tu choisis lequel passe en priorité.</li>
+      </ul>
+    </div>
+    <figure class="capture"><img src="img/musique.jpg" alt="Page Musique de Boblie : lecteurs détectés"></figure>
+  </div>
+</div></section>
+
 <section id="prix"><div class="wrap">
   <h2>Accès anticipé</h2>
   <p class="sous">Achète une fois, profite de toutes les mises à jour qui arrivent.</p>
@@ -126,5 +154,13 @@ footer{border-top:1px solid #a855f733;padding:36px 0;color:var(--doux);font-size
 </div></section>
 
 <footer><div class="wrap">© 2026 Boblie · Fait avec passion · Spotify et Deezer sont des marques de leurs propriétaires respectifs.<br>Musique des démos : « Downtown Walk » par FSM Team feat. &lt; e s c p &gt; (<a href="https://www.free-stock-music.com/fsm-team-escp-downtown-walk.html">free-stock-music.com</a>), licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Paroles de démonstration originales.</div></footer>
+<script>
+const D=[["disposition","Immersif","Le monde en fond, la playlist à gauche, les paroles au centre et le lecteur en bas."],["d-paroles","Paroles cinématiques","Les paroles en grand au centre, le monde vivant tout autour."],["d-visualiseur","Visualiseur","Un grand spectre qui danse sur ta musique, l'horloge en haut."],["d-holo","Holographique","Un poste de pilotage : visualiseur circulaire, horloge et lecteur néon."]];
+let i=0;const v=document.getElementById('dvid'),t=document.getElementById('dtit'),d=document.getElementById('ddesc'),p=document.getElementById('points');
+D.forEach((_,k)=>{const b=document.createElement('button');b.setAttribute('aria-label',D[k][1]);b.onclick=()=>aller(k);p.appendChild(b)});
+function aller(k){i=(k+D.length)%D.length;v.src='video/'+D[i][0]+'.mp4';v.poster='img/'+D[i][0]+'.jpg';v.play().catch(()=>{});t.textContent=D[i][1];d.textContent=D[i][2];[...p.children].forEach((b,j)=>b.classList.toggle('on',j===i))}
+document.getElementById('prec').onclick=()=>aller(i-1);document.getElementById('suiv').onclick=()=>aller(i+1);aller(0);
+document.querySelectorAll('video').forEach(x=>{x.muted=true;x.play().catch(()=>{})});
+</script>
 </body>
 </html>
